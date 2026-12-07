@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout | Khaja Adda</title>
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+        integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer"
+    >
+
+    <link rel="stylesheet" href="style.css?v=20261205">
+    <script defer src="auth.js?v=20261205"></script>
+    <script defer src="main.js?v=20261205"></script>
+</head>
+
+<body data-page="checkout">
+
+    <header>
+        <nav class="navbar flex between wrapper">
+
+            <a href="index.html" class="logo">Khaja Adda</a>
+
+            <ul class="navlist flex gap-3">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#about">About Us</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+
+            <div class="desktop-action flex gap-2">
+
+                <button type="button" class="cart-icon" id="cartToggleBtn" aria-label="Open shopping cart">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-value">0</span>
+                </button>
+
+                <a href="login.html" class="btn" id="signInBtn">
+                    Sign in
+                    &nbsp;
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                </a>
+
+                <div class="user-menu" id="userMenu" hidden>
+                    <button type="button" class="user-btn" id="userBtn" aria-haspopup="true" aria-expanded="false">
+                        <span class="user-avatar" id="userAvatar" aria-hidden="true"></span>
+                        <span id="userName"></span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown" hidden>
+                        <a href="orders.html"><i class="fa-solid fa-receipt"></i> My Orders &amp; Rewards</a>
+                        <a href="checkout.html"><i class="fa-solid fa-bag-shopping"></i> Checkout</a>
+                        <button type="button" data-logout>
+                            <i class="fa-solid fa-arrow-right-from-bracket"></i> Log out
+                        </button>
+                    </div>
+                </div>
+
+                <a href="#" class="hamburger" aria-label="Open navigation menu">
+                    <i class="fa-solid fa-bars"></i>
+                </a>
+
+            </div>
+
+            <ul class="mobile-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#about">About Us</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+
+                <li id="mobileSignIn">
+                    <a href="login.html" class="btn">
+                        Sign in
+                        &nbsp;
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    </a>
+                </li>
+
+                <li id="mobileUser" class="mobile-user" hidden>
+                    <span class="mobile-user-name" id="mobileUserName"></span>
+                    <a href="orders.html" class="auth-link">My Orders &amp; Rewards</a>
+                    <a href="checkout.html" class="auth-link">Checkout</a>
+                    <button type="button" class="btn" data-logout>Log out</button>
+                </li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-banner no-print">
+            <div class="wrapper">
+                <h5>Secure Order &amp; Payment</h5>
+                <h1>Checkout</h1>
+            </div>
+        </section>
+
+        <section class="wrapper" id="checkoutSection">
+            <div class="checkout-grid" id="checkoutContainer">
+                <div class="panel-card">
+                    <h2>Delivery &amp; Payment</h2>
+                    <form id="checkoutForm" class="auth-form" novalidate>
+                        <div class="alert-box" role="alert" hidden></div>
+
+                        <div class="field">
+                            <label for="customerName">Customer full name</label>
+                            <div class="input-wrap">
+                                <i class="fa-solid fa-user field-icon"></i>
+                                <input type="text" id="customerName" name="customerName" placeholder="Your full name" required>
+                            </div>
+                            <p class="field-error" id="customerNameError" role="alert"></p>
+                        </div>
+
+                        <div class="field">
+                            <label for="customerPhone">Contact mobile number</label>
+                            <div class="input-wrap">
+                                <i class="fa-solid fa-phone field-icon"></i>
+                                <input type="tel" id="customerPhone" name="customerPhone" placeholder="98XXXXXXXX" required>
+                            </div>
+                            <p class="field-error" id="customerPhoneError" role="alert"></p>
+                        </div>
+
+                        <div class="field">
+                            <label for="deliveryAddress">Delivery address</label>
+                            <textarea id="deliveryAddress" name="deliveryAddress" rows="3" placeholder="House / Street / Tole / Landmark, City" required></textarea>
+                            <p class="field-error" id="deliveryAddressError" role="alert"></p>
+                        </div>
+
+                        <div class="field">
+                            <label for="deliveryNotes">Delivery notes (optional)</label>
+                            <textarea id="deliveryNotes" name="deliveryNotes" rows="2" placeholder="Call on arrival, extra chili sauce, etc."></textarea>
+                        </div>
+
+                        <div id="checkoutLoyaltyRedeemWrap" class="redeem-box" hidden>
+                            <label>
+                                <input type="checkbox" id="redeemRewardCheckbox" name="redeemReward">
+                                <div>
+                                    <strong id="redeemRewardLabel">Redeem 80% Loyalty Discount Reward</strong>
+                                    <p id="redeemRewardMeta" style="font-size:0.94rem;margin-top:0.2rem;"></p>
+                                </div>
+                            </label>
+                            <div id="redeemRewardSelectWrap" style="margin-top:0.6rem;" hidden>
+                                <label for="redeemRewardSelect" style="font-size:0.9rem;font-weight:700;margin-bottom:0.25rem;display:block;">Choose unlocked reward</label>
+                                <select id="redeemRewardSelect" style="width:100%;height:2.6rem;padding:0 0.75rem;border:1px solid #d8c27a;border-radius:0.7rem;background:#fff;font-size:0.98rem;"></select>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label>Select payment method</label>
+                            <div class="payment-methods-list" id="paymentMethodChoices">
+                                <label class="payment-choice active" data-method-card="esewa_qr">
+                                    <input type="radio" name="paymentMethod" value="esewa_qr" checked>
+                                    <div>
+                                        <strong>eSewa QR Payment</strong>
+                                        <p style="font-size:0.94rem;margin-top:0.15rem;">Scan our official eSewa QR, enter your Transaction ID, and upload payment proof for admin verification.</p>
+                                    </div>
+                                </label>
+
+                                <label class="payment-choice" data-method-card="bank_qr">
+                                    <input type="radio" name="paymentMethod" value="bank_qr">
+                                    <div>
+                                        <strong>Bank QR Payment</strong>
+                                        <p style="font-size:0.94rem;margin-top:0.15rem;">Scan our official Bank QR, transfer the exact NPR amount, and upload your receipt.</p>
+                                    </div>
+                                </label>
+
+                                <label class="payment-choice" data-method-card="cash_on_delivery">
+                                    <input type="radio" name="paymentMethod" value="cash_on_delivery">
+                                    <div>
+                                        <strong>Cash on Delivery (COD)</strong>
+                                        <p style="font-size:0.94rem;margin-top:0.15rem;">Pay in Nepali Rupees when your order arrives. Marked Paid after delivery confirmation.</p>
+                                    </div>
+                                </label>
+
+                                <label class="payment-choice" data-method-card="esewa_gateway" id="esewaGatewayChoice" hidden>
+                                    <input type="radio" name="paymentMethod" value="esewa_gateway">
+                                    <div>
+                                        <strong>eSewa Merchant Gateway (ePay v2)</strong>
+                                        <p style="font-size:0.94rem;margin-top:0.15rem;">Redirect securely to eSewa official payment portal.</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- QR Code & Payment Proof Panel (shown for eSewa QR & Bank QR) -->
+                        <div class="qr-payment-panel" id="qrPaymentPanel">
+                            <div class="qr-display-grid">
+                                <div class="qr-image-frame">
+                                    <img id="checkoutQrImage" src="/uploads/qr/esewa-official.jpg" alt="Merchant Payment QR Code" style="cursor:zoom-in;" title="Click to enlarge QR code">
+                                    <button type="button" class="btn-outline btn-xs" id="enlargeQrBtn" style="margin-top:0.5rem;">
+                                        <i class="fa-solid fa-magnifying-glass-plus"></i> Enlarge QR
+                                    </button>
+                                </div>
+                                <div>
+                                    <h3 id="checkoutQrTitle" style="font-size:1.35rem;">eSewa QR Payment</h3>
+                                    <p id="checkoutQrBank" style="font-size:0.98rem;font-weight:700;color:var(--lead);margin-top:0.3rem;"></p>
+                                    <p id="checkoutQrMerchant" style="font-size:1rem;color:var(--lead);margin-top:0.25rem;"></p>
+                                    <p id="checkoutQrInstructions" style="font-size:0.95rem;margin-top:0.35rem;"></p>
+                                    <div class="payable-callout" id="checkoutQrPayable">Payable: MRP: Rs. 0</div>
+                                </div>
+                            </div>
+
+                            <div class="field mt-one-half">
+                                <label for="transactionId">Transaction ID / Reference Code</label>
+                                <div class="input-wrap">
+                                    <i class="fa-solid fa-hashtag field-icon"></i>
+                                    <input type="text" id="transactionId" name="transactionId" placeholder="Enter eSewa / Bank Transaction ID">
+                                </div>
+                                <p class="field-error" id="transactionIdError" role="alert"></p>
+                            </div>
+
+                            <div class="field">
+                                <label for="paymentProofInput">Upload Payment Screenshot (JPG, PNG, WEBP, max 5 MB)</label>
+                                <input type="file" id="paymentProofInput" name="proof" accept="image/jpeg,image/png,image/webp">
+                                <div id="checkoutProofPreviewWrap" class="proof-preview-wrap" hidden>
+                                    <img id="checkoutProofPreview" alt="Selected payment proof preview">
+                                    <button type="button" class="btn-xs btn-neutral" id="clearProofBtn">Remove</button>
+                                </div>
+                                <p class="field-error" id="proofError" role="alert"></p>
+                            </div>
+                            <p style="font-size:0.9rem;color:#555;">
+                                <i class="fa-solid fa-circle-info"></i>
+                                Uploading a screenshot sets payment status to <strong>Verification Pending</strong>. Orders are marked <strong>Paid</strong> only after admin verification.
+                            </p>
+                        </div>
+
+                        <button type="submit" class="btn btn-block mt-one-half" id="placeOrderBtn">Place Order</button>
+                    </form>
+                </div>
+
+                <aside class="panel-card">
+                    <h2>Order Summary</h2>
+                    <div id="checkoutLoyaltyBanner" class="loyalty-card" hidden></div>
+                    <div id="checkoutSummaryBody">
+                        <p>Loading cart summary...</p>
+                    </div>
+                </aside>
+            </div>
+
+            <div class="panel-card" id="orderConfirmationCard" hidden>
+                <div class="alert alert-success no-print">
+                    <strong>Order Placed!</strong> Your order and payment record have been saved in PostgreSQL.
+                </div>
+                <h2 id="confirmedOrderNumber">Order #KA-...</h2>
+                <p id="confirmedOrderMeta" class="para"></p>
+                <div id="confirmedOrderItems" class="summary-items"></div>
+                <div id="confirmedOrderTotals"></div>
+                <div class="flex gap-2 mt-one-half no-print">
+                    <a href="orders.html" class="btn">View Orders &amp; Loyalty</a>
+                    <button type="button" class="btn-outline" id="viewConfirmReceiptBtn"><i class="fa-solid fa-receipt"></i> View / Print / Download Receipt</button>
+                    <button type="button" class="btn-outline" id="printConfirmReceiptBtn"><i class="fa-solid fa-print"></i> Quick Print</button>
+                    <a href="menu.html" class="btn-outline">Order More Food</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="wrapper">
+                <div class="footer-grid">
+                    <div class="footer-col">
+                        <a href="index.html" class="logo">Khaja Adda.</a>
+                        <p class="mt-one-half">
+                            Freshly prepared burgers, pizzas, crispy chicken, and chilled drinks delivered fast across town.
+                        </p>
+                        <div class="footer-social">
+                            <a href="index.html#contact" class="social-icon" aria-label="X Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                            <a href="index.html#contact" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="index.html#contact" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="index.html#contact" class="social-icon" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>Our Menu</h4>
+                        <div class="footer-links">
+                            <a href="menu.html?category=burgers">Burgers</a>
+                            <a href="menu.html?category=pizza">Pizza</a>
+                            <a href="menu.html?category=chicken">Chicken</a>
+                            <a href="menu.html?category=drinks">Drinks</a>
+                        </div>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>Company</h4>
+                        <div class="footer-links">
+                            <a href="index.html#about">About Us</a>
+                            <a href="index.html#services">Our Services</a>
+                            <a href="index.html#contact">Contact</a>
+                            <button type="button" data-info-modal="privacy">Privacy Policy</button>
+                        </div>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>Support</h4>
+                        <div class="footer-links">
+                            <button type="button" data-info-modal="help">Help Center</button>
+                            <button type="button" data-info-modal="faqs">FAQs</button>
+                            <button type="button" data-info-modal="terms">Terms and Conditions</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <span>&copy; 2026 Khaja Adda. All rights reserved.</span>
+                    <span>All prices listed in NPR (MRP).</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

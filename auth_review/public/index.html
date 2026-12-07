@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Khaja Adda | Delicious Food Delivered Fast</title>
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+        integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer"
+    >
+
+    <!-- Swiper CSS -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"
+    >
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css?v=20261205">
+    <script defer src="auth.js?v=20261205"></script>
+    <script defer src="main.js?v=20261205"></script>
+</head>
+
+<body data-page="home">
+
+    <!-- HEADER PART -->
+    <header>
+        <nav class="navbar flex between wrapper">
+
+            <a href="index.html" class="logo">Khaja Adda</a>
+
+            <!-- DESKTOP MENU -->
+            <ul class="navlist flex gap-3">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div class="desktop-action flex gap-2">
+
+                <button type="button" class="cart-icon" id="cartToggleBtn" aria-label="Open shopping cart">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-value">0</span>
+                </button>
+
+                <!-- Shown when logged OUT (auth.js hides it after login) -->
+                <a href="login.html" class="btn" id="signInBtn">
+                    Sign in
+                    &nbsp;
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                </a>
+
+                <!-- Shown when logged IN: user's name + dropdown -->
+                <div class="user-menu" id="userMenu" hidden>
+                    <button type="button" class="user-btn" id="userBtn" aria-haspopup="true" aria-expanded="false">
+                        <span class="user-avatar" id="userAvatar" aria-hidden="true"></span>
+                        <span id="userName"></span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown" hidden>
+                        <a href="orders.html"><i class="fa-solid fa-receipt"></i> My Orders &amp; Rewards</a>
+                        <a href="checkout.html"><i class="fa-solid fa-bag-shopping"></i> Checkout</a>
+                        <button type="button" data-logout>
+                            <i class="fa-solid fa-arrow-right-from-bracket"></i> Log out
+                        </button>
+                    </div>
+                </div>
+
+                <a href="#" class="hamburger" aria-label="Open navigation menu">
+                    <i class="fa-solid fa-bars"></i>
+                </a>
+
+            </div>
+
+            <!-- MOBILE MENU -->
+            <ul class="mobile-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+
+                <!-- Logged OUT -->
+                <li id="mobileSignIn">
+                    <a href="login.html" class="btn">
+                        Sign in
+                        &nbsp;
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    </a>
+                </li>
+
+                <!-- Logged IN -->
+                <li id="mobileUser" class="mobile-user" hidden>
+                    <span class="mobile-user-name" id="mobileUserName"></span>
+                    <a href="orders.html" class="auth-link">My Orders &amp; Rewards</a>
+                    <a href="checkout.html" class="auth-link">Checkout</a>
+                    <button type="button" class="btn" data-logout>Log out</button>
+                </li>
+            </ul>
+
+        </nav>
+    </header>
+
+
+    <!-- MAIN SECTION -->
+    <main>
+
+        <!-- HERO SECTION -->
+        <section>
+            <div class="hero-section flex wrapper gap-4">
+
+                <div class="content">
+
+                    <h1>
+                        Enjoy Your Delicious
+                        <span>Food</span>
+                    </h1>
+
+                    <p class="para">
+                        We will fill your tummy with freshly prepared<br>
+                        favourites delivered hot to your doorstep.
+                    </p>
+
+                    <div class="flex gap-2">
+
+                        <a href="#popular-menu" class="btn">Order Now</a>
+                        <a href="menu.html" class="btn-outline">Explore Menu</a>
+
+                        <a href="https://x.com/DeepakPoddar25" class="social-icon" aria-label="Khaja Adda on X" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-x-twitter"></i>
+                        </a>
+
+                        <a href="https://www.instagram.com/khaja_adda/" class="social-icon" aria-label="Khaja Adda on Instagram" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+
+                        <a href="https://www.facebook.com/profile.php?id=61597274732164" class="social-icon" aria-label="Khaja Adda on Facebook" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div class="image-container">
+                    <img src="images/delivery-boy-with-phone.png" alt="Khaja Adda Delivery Rider">
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CATEGORIES SECTION -->
+        <section id="categories">
+            <div class="wrapper p-top">
+                <div class="section-header-row">
+                    <div>
+                        <h5>Browse Categories</h5>
+                        <h2>What Are You Craving?</h2>
+                    </div>
+                    <a href="menu.html" class="btn-outline">Full Menu <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <div class="categories-grid" id="homeCategoriesGrid">
+                    <p>Loading categories...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- POPULAR FOOD SECTION -->
+        <section id="popular-menu">
+            <div class="wrapper p-top">
+
+                <div class="section-header-row">
+                    <div>
+                        <h5>Our Menu</h5>
+                        <h2>The Most Popular</h2>
+                    </div>
+                    <a href="menu.html" class="btn">View All Dishes</a>
+                </div>
+
+                <div class="filter-pills mt-4" id="homePopularFilters">
+                    <button type="button" class="filter-pill active" data-category="all">All Popular</button>
+                </div>
+
+                <div class="menu-grid" id="popularMenuGrid">
+                    <p>Loading popular dishes...</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SERVICES SECTION -->
+        <section id="services">
+            <div class="wrapper p-top">
+
+                <div class="text-center">
+                    <h5>Our Services</h5>
+                    <h2>How Does It Work?</h2>
+                </div>
+
+                <div class="flex text-center mt-4 gap-4">
+
+                    <div class="Services-card">
+
+                        <div class="imges-container">
+                            <img src="images/easy-to-order.png" alt="Easy to Order">
+                        </div>
+
+                        <h3>Easy to Order</h3>
+
+                        <p>
+                            Pick your favourite dishes in just a few taps and check out smoothly.
+                        </p>
+
+                    </div>
+
+                    <div class="Services-card">
+
+                        <div class="imges-container">
+                            <img src="images/fast-delivery.png" alt="Fast Delivery">
+                        </div>
+
+                        <h3>Fast Delivery</h3>
+
+                        <p>
+                            Freshly packed and dispatched straight to your door right on time.
+                        </p>
+
+                    </div>
+
+                    <div class="Services-card">
+
+                        <div class="imges-container">
+                            <img src="images/best-quality.png" alt="Best Quality">
+                        </div>
+
+                        <h3>Best Quality</h3>
+
+                        <p>
+                            Prepared daily with quality ingredients and transparent MRP pricing.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ABOUT US & TESTIMONIALS SECTION -->
+        <section id="about">
+            <div class="wrapper p-top">
+
+                <div class="about-band">
+                    <div class="image-container">
+                        <img src="images/delivery-boy.png" alt="About Khaja Adda">
+                    </div>
+                    <div>
+                        <h5>About Us</h5>
+                        <h2>Fresh Food, Honest Prices, Fast Delivery</h2>
+                        <p class="para">
+                            Khaja Adda brings together Kathmandu's favourite comfort dishes—from crispy fried chicken and wood-fired pizzas to kathi rolls and mango lassi—prepared fresh to order with clear MRP pricing in Nepali Rupees.
+                        </p>
+                        <div class="about-highlights">
+                            <div class="about-stat">
+                                <strong>30 Min</strong>
+                                <span>Average delivery</span>
+                            </div>
+                            <div class="about-stat">
+                                <strong>100% Fresh</strong>
+                                <span>Made to order</span>
+                            </div>
+                            <div class="about-stat">
+                                <strong>Cash Ready</strong>
+                                <span>Pay on delivery</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex gap-3">
+
+                    <div class="image-container">
+                        <img src="images/delivery-boy-with-phone.png" alt="Customer Reviews">
+                    </div>
+
+                    <div class="content">
+
+                        <h5>Customer Testimonials</h5>
+                        <h2>What They Say</h2>
+
+                        <div class="review-container">
+                            <div class="swiper mySwiper mt-4">
+                                <div class="swiper-wrapper">
+                                   <div class="swiper-slide">
+                                    <div class="flex gap-2">
+                                        <div class="profile">
+                                            <img src="images/keema photo.jpeg" alt="Keema">
+                                        </div>
+                                        <div>
+                                            <h4>Keema</h4>
+                                            <div class="mt-half">
+                                                <i class="fa-solid fa-star"></i>
+                                                <i class="fa-solid fa-star"></i>
+                                                <i class="fa-solid fa-star"></i>
+                                                <i class="fa-solid fa-star"></i>
+                                                <i class="fa-solid fa-star"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="para">
+                                        Khaja Adda is my go-to for quick dinners. The Double Chicken Burger arrives hot every single time and the delivery team is always polite.
+                                    </p>
+                                   </div>
+
+                                   <div class="swiper-slide">
+                                    <div class="flex gap-2">
+                                        <div class="profile">
+                                            <img src="images/Jhapalish photo_2.jpeg" alt="Jhapalish">
+                                        </div>
+                                        <div>
+                                            <h4>Jhapalish</h4>
+                                            <div class="mt-half">
+                                                <i class="fa-solid fa-star"></i>
+                                                <i class="fa-solid fa-star"></i>
+                                                <i class="fa-solid fa-star"></i>
+                                                <i class="fa-solid fa-star"></i>
+                                                <i class="fa-solid fa-star"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="para">
+                                        Fresh ingredients, generous portions, and super clear MRP pricing. Ordering the Margherita pizza and Mango Lassi has become our weekend ritual.
+                                    </p>
+                                   </div>
+
+                                   <div class="swiper-slide">
+                                    <div class="flex gap-2">
+                                        <div class="profile">
+                                            <img src="images/CR7horaaa photo_3.jpeg" alt="CR7 horaaa">
+                                        </div>
+                                        <div>
+                                            <h4>CR7 horaaa</h4>
+                                            <div class="mt-half">
+                                                <i class="fa-solid fa-star"></i>
+                                                <i class="fa-solid fa-star"></i>
+                                                <i class="fa-solid fa-star"></i>
+                                                <i class="fa-solid fa-star"></i>
+                                                <i class="fa-solid fa-star"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="para">
+                                        Crispy Fried Chicken and Kathi Rolls taste freshly cooked right out of the kitchen. Best food delivery experience in town!
+                                    </p>
+                                   </div>
+                                </div>
+                                <div class="flex between">
+                                    <a href="#" class="arrow" id="prev" aria-label="Previous review">
+                                        <i class="fa-solid fa-arrow-left-long"></i>
+                                    </a>
+                                    <a href="#" class="arrow" id="next" aria-label="Next review">
+                                        <i class="fa-solid fa-arrow-right-long"></i>
+                                    </a>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- APP PROMO SECTION -->
+        <section>
+            <div class="wrapper p-top">
+               <div class="app-container flex between gap-3">
+                    <div class="image-container">
+                        <img src="images/mobile-app.png" alt="Khaja Adda Mobile Ordering">
+                    </div>
+
+                   <div class="content">
+                        <h5>Our Application</h5>
+                        <h2>Simple Way To <br> Order Food</h2>
+                        <p class="para">
+                            Browse our freshly updated menu, manage your cart on any device, and track your confirmed orders directly from your Khaja Adda account.
+                        </p>
+                        <a href="menu.html" class="btn">Order Online Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEWSLETTER SECTION -->
+        <section id="contact">
+            <div class="wrapper p-top">
+                <div class="text-center">
+                    <h5>Stay Updated</h5>
+                    <h2>Subscribe Our Newsletter</h2>
+                    <p class="para m-auto">
+                        Drop your email below to receive new dish alerts, seasonal combos, and Khaja Adda updates.
+                    </p>
+
+                    <form id="newsletterForm" class="newsletter-form" novalidate>
+                        <div class="input-container">
+                            <input type="email" id="newsletterEmail" name="email"
+                                placeholder="Enter your email address" autocomplete="email" required>
+                            <button type="submit" class="btn">Subscribe</button>
+                        </div>
+                        <div class="alert-box" id="newsletterAlert" role="alert" hidden></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <!-- 4-COLUMN FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="wrapper">
+                <div class="footer-grid">
+                    <div class="footer-col">
+                        <a href="index.html" class="logo">Khaja Adda.</a>
+                        <p class="mt-one-half">
+                            Freshly prepared burgers, pizzas, crispy chicken, and chilled drinks delivered fast across town.
+                        </p>
+                        <div class="footer-social">
+                            <a href="#contact" class="social-icon" aria-label="X Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                            <a href="#contact" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#contact" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#contact" class="social-icon" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>Our Menu</h4>
+                        <div class="footer-links">
+                            <a href="menu.html?category=burgers">Burgers</a>
+                            <a href="menu.html?category=pizza">Pizza</a>
+                            <a href="menu.html?category=chicken">Chicken</a>
+                            <a href="menu.html?category=drinks">Drinks</a>
+                        </div>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>Company</h4>
+                        <div class="footer-links">
+                            <a href="#about">About Us</a>
+                            <a href="#services">Our Services</a>
+                            <a href="#contact">Contact</a>
+                            <button type="button" data-info-modal="privacy">Privacy Policy</button>
+                        </div>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>Support</h4>
+                        <div class="footer-links">
+                            <button type="button" data-info-modal="help">Help Center</button>
+                            <button type="button" data-info-modal="faqs">FAQs</button>
+                            <button type="button" data-info-modal="terms">Terms and Conditions</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <span>&copy; 2026 Khaja Adda. All rights reserved.</span>
+                    <span>All prices listed in NPR (MRP).</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SWIPER JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+
+</body>
+</html>

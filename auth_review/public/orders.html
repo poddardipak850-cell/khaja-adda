@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Orders &amp; Loyalty | Khaja Adda</title>
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+        integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer"
+    >
+
+    <link rel="stylesheet" href="style.css?v=20261205">
+    <script defer src="auth.js?v=20261205"></script>
+    <script defer src="main.js?v=20261205"></script>
+</head>
+
+<body data-page="orders">
+
+    <header>
+        <nav class="navbar flex between wrapper">
+
+            <a href="index.html" class="logo">Khaja Adda</a>
+
+            <ul class="navlist flex gap-3">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#about">About Us</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+
+            <div class="desktop-action flex gap-2">
+
+                <button type="button" class="cart-icon" id="cartToggleBtn" aria-label="Open shopping cart">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-value">0</span>
+                </button>
+
+                <a href="login.html" class="btn" id="signInBtn">
+                    Sign in
+                    &nbsp;
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                </a>
+
+                <div class="user-menu" id="userMenu" hidden>
+                    <button type="button" class="user-btn" id="userBtn" aria-haspopup="true" aria-expanded="false">
+                        <span class="user-avatar" id="userAvatar" aria-hidden="true"></span>
+                        <span id="userName"></span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown" hidden>
+                        <a href="orders.html"><i class="fa-solid fa-receipt"></i> My Orders &amp; Rewards</a>
+                        <a href="checkout.html"><i class="fa-solid fa-bag-shopping"></i> Checkout</a>
+                        <button type="button" data-logout>
+                            <i class="fa-solid fa-arrow-right-from-bracket"></i> Log out
+                        </button>
+                    </div>
+                </div>
+
+                <a href="#" class="hamburger" aria-label="Open navigation menu">
+                    <i class="fa-solid fa-bars"></i>
+                </a>
+
+            </div>
+
+            <ul class="mobile-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#about">About Us</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+
+                <li id="mobileSignIn">
+                    <a href="login.html" class="btn">
+                        Sign in
+                        &nbsp;
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    </a>
+                </li>
+
+                <li id="mobileUser" class="mobile-user" hidden>
+                    <span class="mobile-user-name" id="mobileUserName"></span>
+                    <a href="orders.html" class="auth-link">My Orders &amp; Rewards</a>
+                    <a href="checkout.html" class="auth-link">Checkout</a>
+                    <button type="button" class="btn" data-logout>Log out</button>
+                </li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-banner no-print">
+            <div class="wrapper section-header-row">
+                <div>
+                    <h5>Customer Dashboard</h5>
+                    <h1>My Orders, Payments &amp; Loyalty Rewards</h1>
+                </div>
+                <a href="menu.html" class="btn">Order Food</a>
+            </div>
+        </section>
+
+        <section class="wrapper">
+            <div id="ordersCallbackBanner" class="alert no-print" hidden></div>
+
+            <!-- Loyalty Dashboard Card -->
+            <div id="customerLoyaltyDashboard" class="loyalty-card no-print">
+                <p>Loading loyalty tokens...</p>
+            </div>
+
+            <div class="section-tabs no-print" id="customerDashboardTabs">
+                <button type="button" class="tab-btn active" data-cust-tab="orders">Order History</button>
+                <button type="button" class="tab-btn" data-cust-tab="payments">Payment History</button>
+                <button type="button" class="tab-btn" data-cust-tab="loyalty">Token &amp; Reward History</button>
+            </div>
+
+            <div id="ordersTabPanel">
+                <div id="ordersContainer" class="orders-list">
+                    <p>Loading your orders...</p>
+                </div>
+            </div>
+
+            <div id="paymentsTabPanel" hidden>
+                <div id="customerPaymentsContainer">
+                    <p>Loading payment history...</p>
+                </div>
+            </div>
+
+            <div id="loyaltyTabPanel" hidden>
+                <div id="customerLoyaltyHistoryContainer">
+                    <p>Loading loyalty history...</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="wrapper">
+                <div class="footer-grid">
+                    <div class="footer-col">
+                        <a href="index.html" class="logo">Khaja Adda.</a>
+                        <p class="mt-one-half">
+                            Freshly prepared burgers, pizzas, crispy chicken, and chilled drinks delivered fast across town.
+                        </p>
+                        <div class="footer-social">
+                            <a href="index.html#contact" class="social-icon" aria-label="X Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                            <a href="index.html#contact" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="index.html#contact" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="index.html#contact" class="social-icon" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>Our Menu</h4>
+                        <div class="footer-links">
+                            <a href="menu.html?category=burgers">Burgers</a>
+                            <a href="menu.html?category=pizza">Pizza</a>
+                            <a href="menu.html?category=chicken">Chicken</a>
+                            <a href="menu.html?category=drinks">Drinks</a>
+                        </div>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>Company</h4>
+                        <div class="footer-links">
+                            <a href="index.html#about">About Us</a>
+                            <a href="index.html#services">Our Services</a>
+                            <a href="index.html#contact">Contact</a>
+                            <button type="button" data-info-modal="privacy">Privacy Policy</button>
+                        </div>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>Support</h4>
+                        <div class="footer-links">
+                            <button type="button" data-info-modal="help">Help Center</button>
+                            <button type="button" data-info-modal="faqs">FAQs</button>
+                            <button type="button" data-info-modal="terms">Terms and Conditions</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <span>&copy; 2026 Khaja Adda. All rights reserved.</span>
+                    <span>All prices listed in NPR (MRP).</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

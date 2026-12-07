@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Khaja Adda</title>
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+        integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer"
+    >
+
+    <link rel="stylesheet" href="style.css?v=20261205">
+    <script defer src="auth.js?v=20261205"></script>
+    <script defer src="main.js?v=20261205"></script>
+    <script defer src="admin.js?v=20261205"></script>
+</head>
+
+<body data-page="admin">
+
+    <header>
+        <nav class="navbar flex between wrapper">
+
+            <a href="index.html" class="logo">Khaja Adda</a>
+
+            <ul class="navlist flex gap-3">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="orders.html">My Orders</a></li>
+                <li><a href="admin.html" class="active">Admin</a></li>
+            </ul>
+
+            <div class="desktop-action flex gap-2">
+
+                <button type="button" class="cart-icon" id="cartToggleBtn" aria-label="Open shopping cart">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-value">0</span>
+                </button>
+
+                <a href="login.html" class="btn" id="signInBtn">
+                    Sign in
+                    &nbsp;
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                </a>
+
+                <div class="user-menu" id="userMenu" hidden>
+                    <button type="button" class="user-btn" id="userBtn" aria-haspopup="true" aria-expanded="false">
+                        <span class="user-avatar" id="userAvatar" aria-hidden="true"></span>
+                        <span id="userName"></span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown" hidden>
+                        <a href="orders.html"><i class="fa-solid fa-receipt"></i> My Orders &amp; Rewards</a>
+                        <a href="checkout.html"><i class="fa-solid fa-bag-shopping"></i> Checkout</a>
+                        <button type="button" data-logout>
+                            <i class="fa-solid fa-arrow-right-from-bracket"></i> Log out
+                        </button>
+                    </div>
+                </div>
+
+                <a href="#" class="hamburger" aria-label="Open navigation menu">
+                    <i class="fa-solid fa-bars"></i>
+                </a>
+
+            </div>
+
+            <ul class="mobile-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="orders.html">My Orders</a></li>
+                <li><a href="admin.html">Admin</a></li>
+
+                <li id="mobileSignIn">
+                    <a href="login.html" class="btn">
+                        Sign in
+                        &nbsp;
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    </a>
+                </li>
+
+                <li id="mobileUser" class="mobile-user" hidden>
+                    <span class="mobile-user-name" id="mobileUserName"></span>
+                    <a href="orders.html" class="auth-link">My Orders &amp; Rewards</a>
+                    <button type="button" class="btn" data-logout>Log out</button>
+                </li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-banner">
+            <div class="wrapper section-header-row">
+                <div>
+                    <h5>Admin Control Center</h5>
+                    <h1>Payments, Loyalty &amp; QR Management</h1>
+                </div>
+                <button type="button" class="btn-outline" id="adminRefreshBtn">
+                    <i class="fa-solid fa-rotate"></i> Refresh Data
+                </button>
+            </div>
+        </section>
+
+        <section class="wrapper" style="padding-bottom:4rem;">
+            <div class="kpi-grid" id="adminSummaryGrid">
+                <div class="kpi-card"><span>Loading summary...</span><strong>--</strong></div>
+            </div>
+
+            <div class="method-breakdown-grid" id="adminMethodBreakdownGrid"></div>
+
+            <div class="section-tabs" id="adminTabs">
+                <button type="button" class="tab-btn active" data-admin-tab="payments">Payment Management</button>
+                <button type="button" class="tab-btn" data-admin-tab="loyalty">Loyalty &amp; Rewards</button>
+                <button type="button" class="tab-btn" data-admin-tab="qr">QR Code Upload &amp; Settings</button>
+            </div>
+
+            <!-- TAB 1: PAYMENT MANAGEMENT -->
+            <div id="adminPaymentsPanel">
+                <div class="admin-quick-filters" id="adminQuickFilters">
+                    <button type="button" class="filter-pill active" data-quick-filter="all">All Payments</button>
+                    <button type="button" class="filter-pill" data-quick-filter="verification_pending">Verification Pending</button>
+                    <button type="button" class="filter-pill" data-quick-filter="esewa_qr">eSewa QR</button>
+                    <button type="button" class="filter-pill" data-quick-filter="bank_qr">Bank QR</button>
+                    <button type="button" class="filter-pill" data-quick-filter="cash_on_delivery">COD Orders</button>
+                    <button type="button" class="filter-pill" data-quick-filter="discounts">Loyalty Discounts Used</button>
+                </div>
+
+                <form class="admin-filters" id="adminPaymentFilters">
+                    <div>
+                        <label for="filterMethod" style="font-size:0.88rem;font-weight:700;">Payment Method</label>
+                        <select id="filterMethod" name="method">
+                            <option value="all">All Methods</option>
+                            <option value="esewa_qr">eSewa QR</option>
+                            <option value="esewa_gateway">eSewa Gateway</option>
+                            <option value="bank_qr">Bank QR</option>
+                            <option value="cash_on_delivery">Cash on Delivery</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="filterStatus" style="font-size:0.88rem;font-weight:700;">Payment Status</label>
+                        <select id="filterStatus" name="status">
+                            <option value="all">All Statuses</option>
+                            <option value="Verification Pending">Verification Pending</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Paid">Paid</option>
+                            <option value="Rejected">Rejected</option>
+                            <option value="Failed">Failed</option>
+                            <option value="Refunded">Refunded</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="filterDateFrom" style="font-size:0.88rem;font-weight:700;">From Date</label>
+                        <input type="date" id="filterDateFrom" name="dateFrom">
+                    </div>
+                    <div>
+                        <label for="filterDateTo" style="font-size:0.88rem;font-weight:700;">To Date</label>
+                        <input type="date" id="filterDateTo" name="dateTo">
+                    </div>
+                    <div>
+                        <label for="filterQuery" style="font-size:0.88rem;font-weight:700;">Search Order / Tx ID / Customer</label>
+                        <input type="search" id="filterQuery" name="q" placeholder="KA-..., Tx ID, email...">
+                    </div>
+                    <div style="display:flex;align-items:flex-end;">
+                        <label style="display:inline-flex;align-items:center;gap:0.45rem;font-size:0.9rem;font-weight:700;cursor:pointer;padding-bottom:0.5rem;">
+                            <input type="checkbox" id="filterDiscountOnly" name="discountOnly" style="width:auto;height:auto;">
+                            Discounts Only
+                        </label>
+                    </div>
+                </form>
+
+                <div class="table-wrap" id="adminPaymentsTableWrap">
+                    <p style="padding:1.5rem;">Loading payments...</p>
+                </div>
+
+                <h2 style="font-size:1.6rem;margin:2.2rem 0 1rem;">Payment Audit History</h2>
+                <div class="table-wrap" id="adminTxHistoryWrap">
+                    <p style="padding:1.5rem;">Loading payment transaction logs...</p>
+                </div>
+            </div>
+
+            <!-- TAB 2: LOYALTY & REWARDS -->
+            <div id="adminLoyaltyPanel" hidden>
+                <div class="panel-card" style="margin-bottom:1.8rem;">
+                    <h2>Loyalty Program Settings</h2>
+                    <form id="adminLoyaltySettingsForm" class="auth-form">
+                        <div class="alert-box" role="alert" hidden></div>
+                        <div class="admin-filters" style="border:none;padding:0;margin-bottom:1rem;">
+                            <div class="field">
+                                <label for="setMinOrder">Min Eligible Order (NPR)</label>
+                                <input type="number" id="setMinOrder" name="minOrderAmountNpr" min="100" required>
+                            </div>
+                            <div class="field">
+                                <label for="setTokensReq">Tokens for Reward</label>
+                                <input type="number" id="setTokensReq" name="tokensRequiredForReward" min="1" max="50" required>
+                            </div>
+                            <div class="field">
+                                <label for="setDiscountPct">Reward Discount (%)</label>
+                                <input type="number" id="setDiscountPct" name="discountPercent" min="1" max="100" required>
+                            </div>
+                            <div class="field">
+                                <label for="setValidityDays">Reward Validity (Days)</label>
+                                <input type="number" id="setValidityDays" name="rewardValidityDays" min="1" max="3650" required>
+                            </div>
+                        </div>
+                        <label style="display:inline-flex;align-items:center;gap:0.5rem;margin-bottom:1rem;cursor:pointer;">
+                            <input type="checkbox" id="setLoyaltyActive" name="isActive">
+                            <strong>Loyalty Program Active</strong>
+                        </label>
+                        <div>
+                            <button type="submit" class="btn">Save Loyalty Settings</button>
+                        </div>
+                    </form>
+                </div>
+
+                <h2 style="font-size:1.5rem;margin-bottom:0.8rem;">Customer Token Balances</h2>
+                <div class="table-wrap" id="adminLoyaltyCustomersWrap" style="margin-bottom:1.8rem;"></div>
+
+                <h2 style="font-size:1.5rem;margin-bottom:0.8rem;">Unlocked &amp; Redeemed Rewards</h2>
+                <div class="table-wrap" id="adminRewardsWrap" style="margin-bottom:1.8rem;"></div>
+
+                <h2 style="font-size:1.5rem;margin-bottom:0.8rem;">Token &amp; Redemption History</h2>
+                <div class="table-wrap" id="adminTokenHistoryWrap"></div>
+            </div>
+
+            <!-- TAB 3: QR CODE UPLOAD & SETTINGS -->
+            <div id="adminQrPanel" hidden>
+                <div class="panel-card" id="adminEsewaGatewayCard" style="margin-bottom:1.5rem;">
+                    <h2>Official eSewa Merchant Gateway (ePay v2)</h2>
+                    <p id="adminEsewaGatewayStatus" class="para" style="margin-block:0.5rem 0;">Checking gateway configuration...</p>
+                </div>
+
+                <div class="qr-admin-grid">
+                    <div class="panel-card">
+                        <h2>eSewa Merchant QR</h2>
+                        <div class="qr-image-frame" style="margin-bottom:1rem;">
+                            <img id="adminEsewaQrPreview" src="/uploads/qr/esewa-official.jpg" alt="eSewa Merchant QR">
+                        </div>
+                        <form id="adminEsewaQrForm" class="auth-form">
+                            <div class="alert-box" role="alert" hidden></div>
+                            <div class="field">
+                                <label for="esewaMerchantName">Merchant Name</label>
+                                <input type="text" id="esewaMerchantName" name="merchantName" required>
+                            </div>
+                            <div class="field">
+                                <label for="esewaAccountLabel">eSewa ID / Phone</label>
+                                <input type="text" id="esewaAccountLabel" name="accountLabel">
+                            </div>
+                            <div class="field">
+                                <label for="esewaBankName">Wallet / Provider Label</label>
+                                <input type="text" id="esewaBankName" name="bankName">
+                            </div>
+                            <div class="field">
+                                <label for="esewaInstructions">Payment Instructions</label>
+                                <textarea id="esewaInstructions" name="instructions" rows="3"></textarea>
+                            </div>
+                            <div class="field">
+                                <label for="esewaQrFile">Upload / Replace eSewa QR Image (JPG, PNG, WEBP)</label>
+                                <input type="file" id="esewaQrFile" name="qrImage" accept="image/jpeg,image/png,image/webp">
+                            </div>
+                            <button type="submit" class="btn btn-block">Save eSewa QR Config</button>
+                        </form>
+                    </div>
+
+                    <div class="panel-card">
+                        <h2>Bank QR Code</h2>
+                        <div class="qr-image-frame" style="margin-bottom:1rem;">
+                            <img id="adminBankQrPreview" src="/uploads/qr/bank-official.jpg" alt="Bank QR">
+                        </div>
+                        <form id="adminBankQrForm" class="auth-form">
+                            <div class="alert-box" role="alert" hidden></div>
+                            <div class="field">
+                                <label for="bankMerchantName">Merchant / Account Name</label>
+                                <input type="text" id="bankMerchantName" name="merchantName" required>
+                            </div>
+                            <div class="field">
+                                <label for="bankName">Bank Name</label>
+                                <input type="text" id="bankName" name="bankName">
+                            </div>
+                            <div class="field">
+                                <label for="bankAccountLabel">Account / QR Label</label>
+                                <input type="text" id="bankAccountLabel" name="accountLabel">
+                            </div>
+                            <div class="field">
+                                <label for="bankInstructions">Payment Instructions</label>
+                                <textarea id="bankInstructions" name="instructions" rows="3"></textarea>
+                            </div>
+                            <div class="field">
+                                <label for="bankQrFile">Upload / Replace Bank QR Image (JPG, PNG, WEBP)</label>
+                                <input type="file" id="bankQrFile" name="qrImage" accept="image/jpeg,image/png,image/webp">
+                            </div>
+                            <button type="submit" class="btn btn-block">Save Bank QR Config</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="wrapper">
+                <div class="footer-bottom" style="margin-top:0;border-top:none;padding-top:0;">
+                    <span>&copy; 2026 Khaja Adda Admin Panel.</span>
+                    <span>All prices listed in NPR (MRP).</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
