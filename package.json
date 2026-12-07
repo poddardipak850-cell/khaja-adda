@@ -1,0 +1,13 @@
+{
+  "name": "khaja-adda",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "npm --prefix auth_review start",
+    "dev": "npm --prefix auth_review run dev",
+    "install-auth": "npm --prefix auth_review install"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  }
+}
